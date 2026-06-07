@@ -1,0 +1,41 @@
+name: wan-topology-2routers
+
+topology:
+  nodes:
+    source:
+      kind: linux
+      image: ubuntu:24.04
+      command: ["sleep", "infinity"]
+      volumes:
+        - ./scripts:/scripts
+        - ./data:/data
+        - ./results:/results
+    destination:
+      kind: linux
+      image: ubuntu:24.04
+      command: ["sleep", "infinity"]
+      volumes:
+        - ./scripts:/scripts
+        - ./data:/data
+        - ./results:/results
+    wan-router1:
+      kind: linux
+      image: ubuntu:24.04
+      command: ["sleep", "infinity"]
+      volumes:
+        - ./scripts:/scripts
+        - ./data:/data
+        - ./results:/results
+    wan-router2:
+      kind: linux
+      image: ubuntu:24.04
+      command: ["sleep", "infinity"]
+      volumes:
+        - ./scripts:/scripts
+        - ./data:/data
+        - ./results:/results
+
+  links:
+    - endpoints: ["source:eth1", "wan-router1:eth1"]
+    - endpoints: ["wan-router1:eth2", "wan-router2:eth1"]
+    - endpoints: ["wan-router2:eth2", "destination:eth1"]

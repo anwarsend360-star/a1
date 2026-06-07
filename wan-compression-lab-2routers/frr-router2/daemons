@@ -1,0 +1,6 @@
+zebra=yes
+ospfd=no
+bgpd=no
+ospf6d=no
+ripd=no
+eigrpd=no
